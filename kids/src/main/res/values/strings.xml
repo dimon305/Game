@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kids_app_name">KidsLand</string>
+    <string name="kids_xp_format">⭐ %d</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="optionButtonStyle" format="reference" />
+
+    <style name="Theme.KidsLand" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/kids_sky</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor">@color/kids_sky_dark</item>
+        <item name="android:windowBackground">@color/kids_bg</item>
+        <item name="optionButtonStyle">@style/KidsOptionButton</item>
+    </style>
+
+    <style name="KidsOptionButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">64dp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/kids_sky</item>
+        <item name="cornerRadius">20dp</item>
+    </style>
+
+    <style name="KidsGameTitle">
+        <item name="android:textColor">@color/kids_text</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
