@@ -23,6 +23,10 @@
         <activity android:name=".CountingGameActivity" android:exported="false" />
         <activity android:name=".ColorsGameActivity" android:exported="false" />
         <activity android:name=".AnimalSoundGameActivity" android:exported="false" />
+        <activity android:name=".PopGameActivity" android:exported="false" />
+        <activity android:name=".OddOneGameActivity" android:exported="false" />
+        <activity android:name=".ShadowGameActivity" android:exported="false" />
+        <activity android:name=".SizeGameActivity" android:exported="false" />
         <activity android:name=".AboutActivity" android:exported="false" />
     </application>
 

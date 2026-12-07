@@ -30,7 +30,11 @@ class KidsMainActivity : AppCompatActivity() {
         Game("Пианино", "Играй мелодии", "parrot", "piano", R.color.kids_sunny, PianoGameActivity::class.java),
         Game("Посчитай", "Сколько зверят?", "rabbit", "counting", R.color.kids_green, CountingGameActivity::class.java),
         Game("Цвета", "Найди шарик", "parrot", "colors", R.color.kids_red, ColorsGameActivity::class.java),
-        Game("Чей голос?", "Угадай зверя", "dog", "sound", R.color.kids_purple, AnimalSoundGameActivity::class.java)
+        Game("Чей голос?", "Угадай зверя", "dog", "sound", R.color.kids_purple, AnimalSoundGameActivity::class.java),
+        Game("Пузыри", "Лопай шарики", "narwhal", "pop", R.color.kids_teal, PopGameActivity::class.java),
+        Game("Кто лишний?", "Найди отличие", "penguin", "oddone", R.color.kids_sunny_dark, OddOneGameActivity::class.java),
+        Game("Найди тень", "Подбери силуэт", "hippo", "shadow", R.color.kids_sky_dark, ShadowGameActivity::class.java),
+        Game("Размеры", "Большой и маленький", "elephant", "size", R.color.kids_orange, SizeGameActivity::class.java)
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
