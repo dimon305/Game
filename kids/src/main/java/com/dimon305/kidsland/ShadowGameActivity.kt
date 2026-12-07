@@ -32,6 +32,8 @@ class ShadowGameActivity : AppCompatActivity() {
         round++
         if (round > 8) {
             KidsSound.play("win")
+            KidsFx.celebrate(this)
+            KidsSpeech.speak("Молодец! Все тени найдены!")
             KidsStars.add(this, "shadow", 2)
             binding.task.text = "🎉 Все тени найдены! +2 ⭐"
             binding.animalRow.removeAllViews()
@@ -40,6 +42,7 @@ class ShadowGameActivity : AppCompatActivity() {
             return
         }
         binding.task.text = "Найди тень зверёнка"
+        KidsSpeech.speak("Какая тень от этого зверёнка?")
 
         val chosen = shadowAnimals.shuffled().take(3)
         val correct = chosen[Random.nextInt(3)]
@@ -72,6 +75,7 @@ class ShadowGameActivity : AppCompatActivity() {
         locked = true
         if (key == correctTag) {
             KidsSound.play("correct")
+            KidsSpeech.speak("Верно! Это ${KidsData.byKey(key).ruName}")
             binding.task.text = "Верно! Это ${KidsData.byKey(key).ruName} 🎉"
             binding.grid.postDelayed({ nextRound() }, 900)
         } else {

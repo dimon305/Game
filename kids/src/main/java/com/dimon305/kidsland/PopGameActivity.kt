@@ -46,6 +46,7 @@ class PopGameActivity : AppCompatActivity() {
         binding = ActivityPopBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.back.setOnClickListener { finish() }
+        KidsSpeech.speak("Лопай пузырьки!")
         handler.post(spawnRunnable)
         handler.post(tickRunnable)
     }
@@ -69,6 +70,7 @@ class PopGameActivity : AppCompatActivity() {
             setOnClickListener {
                 if (!running) return@setOnClickListener
                 KidsSound.play("pop")
+                KidsFx.press(it)
                 score++
                 binding.score.text = "🫧 $score"
                 (it.parent as? FrameLayout)?.removeView(it)
@@ -91,6 +93,8 @@ class PopGameActivity : AppCompatActivity() {
         handler.removeCallbacksAndMessages(null)
         binding.bubbleArea.removeAllViews()
         KidsSound.play("win")
+        KidsFx.celebrate(this)
+        KidsSpeech.speak("Молодец! Ты лопнул $score пузыриков!")
         KidsStars.add(this, "pop", 2)
         binding.task.text = "🎉 Ты лопнул $score пузыриков! +2 ⭐"
         binding.grid.postDelayed({ finish() }, 2600)

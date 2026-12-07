@@ -18,7 +18,7 @@ class MemoryGameActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMemoryBinding
 
-    private data class Card(val animalKey: String, val view: FrameLayout, val face: ImageView) {
+    private data class Card(val animalKey: String, val view: FrameLayout, val face: ImageView, val back: TextView) {
         var revealed = false
         var matched = false
     }
@@ -34,6 +34,7 @@ class MemoryGameActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.back.setOnClickListener { finish() }
         binding.restart.setOnClickListener { newGame() }
+        KidsSpeech.speak("Найди пару каждому зверёнку!")
         newGame()
     }
 
@@ -72,7 +73,7 @@ class MemoryGameActivity : AppCompatActivity() {
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT,
                 Gravity.CENTER))
 
-            val card = Card(key, cardView, face)
+            val card = Card(key, cardView, face, backText)
             cardView.setOnClickListener { onCardTap(card) }
             card
         }
@@ -118,13 +119,24 @@ class MemoryGameActivity : AppCompatActivity() {
     }
 
     private fun reveal(card: Card) {
+        if (card.revealed) return
         card.revealed = true
-        card.face.visibility = View.VISIBLE
+        card.view.animate().rotationY(90f).setDuration(110).withEndAction {
+            card.face.visibility = View.VISIBLE
+            card.back.visibility = View.GONE
+            card.view.rotationY = -90f
+            card.view.animate().rotationY(0f).setDuration(110).start()
+        }.start()
     }
 
     private fun hide(card: Card) {
         card.revealed = false
-        card.face.visibility = View.GONE
+        card.view.animate().rotationY(90f).setDuration(110).withEndAction {
+            card.face.visibility = View.GONE
+            card.back.visibility = View.VISIBLE
+            card.view.rotationY = -90f
+            card.view.animate().rotationY(0f).setDuration(110).start()
+        }.start()
     }
 
     private fun bounce(view: View) {
@@ -141,7 +153,9 @@ class MemoryGameActivity : AppCompatActivity() {
     private fun onWin() {
         KidsSound.play("win")
         KidsStars.add(this, "memory", 3)
+        KidsFx.celebrate(this)
+        KidsSpeech.speak("Молодец! Ты нашёл все пары!")
         binding.progress.text = "🎉 Ты нашёл все пары! +3 ⭐"
-        binding.grid.postDelayed({ newGame() }, 2500)
+        binding.grid.postDelayed({ newGame() }, 3000)
     }
 }

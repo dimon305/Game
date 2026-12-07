@@ -55,7 +55,9 @@ class PianoGameActivity : AppCompatActivity() {
                     if (simonActive) {
                         checkSimon(index)
                     } else {
+                        KidsFx.press(it)
                         KidsSound.playNote(index)
+                        KidsSpeech.speak(if (index == 7) "До" else KidsData.noteNames[index])
                     }
                 }
             }

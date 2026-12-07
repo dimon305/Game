@@ -31,6 +31,8 @@ class CountingGameActivity : AppCompatActivity() {
         round++
         if (round > 8) {
             KidsSound.play("win")
+            KidsFx.celebrate(this)
+            KidsSpeech.speak("Молодец! Ты посчитал всех зверят!")
             KidsStars.add(this, "counting", 2)
             binding.task.text = "🎉 Молодец! Ты посчитал всех зверят! +2 ⭐"
             binding.animalsGrid.removeAllViews()
@@ -40,6 +42,7 @@ class CountingGameActivity : AppCompatActivity() {
         }
         target = Random.nextInt(2, 11)
         binding.task.text = "Сколько зверят?"
+        KidsSpeech.speak("Сколько тут зверят? Посчитай!")
 
         binding.animalsGrid.removeAllViews()
         val animal = KidsData.animals.random()
@@ -81,6 +84,8 @@ class CountingGameActivity : AppCompatActivity() {
         locked = true
         if (value == target) {
             KidsSound.play("correct")
+            binding.grid.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
+            KidsSpeech.speak("Правильно!")
             binding.task.text = "Правильно! 🎉"
             binding.grid.postDelayed({ nextRound() }, 800)
         } else {

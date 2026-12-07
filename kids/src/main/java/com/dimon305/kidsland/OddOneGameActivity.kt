@@ -28,6 +28,8 @@ class OddOneGameActivity : AppCompatActivity() {
         round++
         if (round > 8) {
             KidsSound.play("win")
+            KidsFx.celebrate(this)
+            KidsSpeech.speak("Молодец! Ты нашёл всех лишних!")
             KidsStars.add(this, "oddone", 2)
             binding.task.text = "🎉 Ты нашёл всех лишних! +2 ⭐"
             binding.animalsGrid.removeAllViews()
@@ -35,6 +37,7 @@ class OddOneGameActivity : AppCompatActivity() {
             return
         }
         binding.task.text = "Кто здесь лишний?"
+        KidsSpeech.speak("Найди зверёнка, который здесь лишний")
 
         val pair = KidsData.animals.shuffled().take(2)
         val odd = pair[0]
@@ -68,6 +71,7 @@ class OddOneGameActivity : AppCompatActivity() {
         locked = true
         if (correct) {
             KidsSound.play("correct")
+            KidsSpeech.speak("Правильно! ${KidsData.byKey(oddKey).ruName} не такой")
             binding.task.text = "Правильно! ${KidsData.byKey(oddKey).ruName} не такой 🎉"
             binding.grid.postDelayed({ nextRound() }, 900)
         } else {

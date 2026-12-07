@@ -31,6 +31,8 @@ class ColorsGameActivity : AppCompatActivity() {
         round++
         if (round > 8) {
             KidsSound.play("win")
+            KidsFx.celebrate(this)
+            KidsSpeech.speak("Молодец! Ты знаешь все цвета!")
             KidsStars.add(this, "colors", 2)
             binding.task.text = "🎉 Ты знаешь все цвета! +2 ⭐"
             binding.balloonsRow.removeAllViews()
@@ -42,6 +44,7 @@ class ColorsGameActivity : AppCompatActivity() {
         targetName = colors[0].first
         targetRes = colors[0].second
         binding.task.text = "Найди $targetName шарик!"
+        KidsSpeech.speak("Найди ${targetName.lowercase()} шарик")
 
         binding.balloonsRow.removeAllViews()
         val dp = resources.displayMetrics.density
@@ -66,10 +69,12 @@ class ColorsGameActivity : AppCompatActivity() {
         locked = true
         if (name == targetName) {
             KidsSound.play("correct")
+            KidsSpeech.speak("Да! Это ${targetName.lowercase()} шарик")
             binding.task.text = "Да! Это $targetName 🎉"
             binding.grid.postDelayed({ nextRound() }, 800)
         } else {
             KidsSound.play("wrong")
+            KidsSpeech.speak("Это ${name.lowercase()} шарик")
             binding.task.text = "Это $name. А где $targetName?"
             binding.grid.postDelayed({ locked = false }, 900)
         }

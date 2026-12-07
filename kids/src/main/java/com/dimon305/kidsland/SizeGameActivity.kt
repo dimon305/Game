@@ -28,6 +28,8 @@ class SizeGameActivity : AppCompatActivity() {
         round++
         if (round > 8) {
             KidsSound.play("win")
+            KidsFx.celebrate(this)
+            KidsSpeech.speak("Молодец! Ты знаешь все размеры!")
             KidsStars.add(this, "size", 2)
             binding.task.text = "🎉 Ты знаешь все размеры! +2 ⭐"
             binding.sizeRow.removeAllViews()
@@ -36,6 +38,7 @@ class SizeGameActivity : AppCompatActivity() {
         }
         askBig = Random.nextBoolean()
         binding.task.text = if (askBig) "Кто большой?" else "Кто маленький?"
+        KidsSpeech.speak(if (askBig) "Покажи большого зверёнка" else "Покажи маленького зверёнка")
 
         binding.sizeRow.removeAllViews()
         val dp = resources.displayMetrics.density
@@ -62,6 +65,7 @@ class SizeGameActivity : AppCompatActivity() {
         val want = if (askBig) "big" else "small"
         if (tag == want) {
             KidsSound.play("correct")
+            KidsSpeech.speak("Правильно!")
             binding.task.text = "Правильно! 🎉"
             binding.grid.postDelayed({ nextRound() }, 800)
         } else {

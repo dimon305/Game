@@ -50,6 +50,17 @@ class KidsMainActivity : AppCompatActivity() {
         binding.aboutButton.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }
 
         games.forEach { addGameCard(it) }
+        KidsSpeech.init(this)
+
+        var delay = 0L
+        for (i in 0 until binding.gamesGrid.childCount) {
+            val child = binding.gamesGrid.getChildAt(i)
+            child.scaleX = 0f
+            child.scaleY = 0f
+            child.animate().scaleX(1f).scaleY(1f).setStartDelay(delay).setDuration(260)
+                .setInterpolator(android.view.animation.OvershootInterpolator()).start()
+            delay += 70
+        }
     }
 
     override fun onResume() {
@@ -79,6 +90,8 @@ class KidsMainActivity : AppCompatActivity() {
             setPadding((14 * dp).toInt(), (18 * dp).toInt(), (14 * dp).toInt(), (14 * dp).toInt())
             setOnClickListener {
                 KidsSound.play("select")
+                KidsFx.press(it)
+                KidsSpeech.speak(game.title)
                 startActivity(Intent(this@KidsMainActivity, game.target))
             }
         }

@@ -33,6 +33,8 @@ class AnimalSoundGameActivity : AppCompatActivity() {
         round++
         if (round > 8) {
             KidsSound.play("win")
+            KidsFx.celebrate(this)
+            KidsSpeech.speak("Молодец! Ты знаешь все голоса!")
             KidsStars.add(this, "sound", 2)
             binding.task.text = "🎉 Ты знаешь все голоса! +2 ⭐"
             binding.optionsRow.removeAllViews()
@@ -43,6 +45,7 @@ class AnimalSoundGameActivity : AppCompatActivity() {
         val correct = KidsData.soundingAnimals.random()
         current = correct
         binding.task.text = "Кто так говорит?"
+        KidsSpeech.speak("Послушай, кто так говорит?")
 
         binding.optionsRow.removeAllViews()
         val dp = resources.displayMetrics.density
@@ -69,6 +72,7 @@ class AnimalSoundGameActivity : AppCompatActivity() {
         locked = true
         if (animal.key == current?.key) {
             KidsSound.play("correct")
+            KidsSpeech.speak("Да! Это ${animal.ruName}")
             binding.task.text = "Да! Это ${animal.ruName} 🎉"
             binding.grid.postDelayed({ nextRound() }, 900)
         } else {
