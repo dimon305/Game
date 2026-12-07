@@ -31,8 +31,8 @@
 
 ## Скачать APK
 
-Свежая сборка: раздел [Releases](../../releases) этого репозитория (файл `app-debug.apk`).
+Готовый APK лежит в папке [`apk/`](apk) этого репозитория: [app-debug-v1.0.apk](apk/app-debug-v1.0.apk) — открой ссылку с телефона и нажми Download.
 
-Также APK автоматически собирается в GitHub Actions при каждом пуше в `main` — смотри вкладку Actions → артефакт `app-debug`.
+Также APK автоматически собирается в GitHub Actions при каждом пуше в `main` — смотри вкладку Actions → артефакт `app-debug` (нужен вход в GitHub).
 
-> 📥 [Скачать готовый APK (v1.0)](../../releases/download/v1.0/app-debug.apk)
+> 📥 [Скачать готовый APK (v1.0)](apk/app-debug-v1.0.apk)
