@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LinguaLand</string>
+    <string name="xp_format">⚡ %d XP</string>
+    <string name="lessons_done_format">%1$d из %2$d уроков пройдено</string>
+    <string name="continue_button">ПРОДОЛЖИТЬ</string>
+    <string name="back_to_courses">НА ГЛАВНУЮ</string>
+    <string name="try_again">ЕЩЁ РАЗ</string>
+</resources>
