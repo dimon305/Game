@@ -34,3 +34,5 @@
 Свежая сборка: раздел [Releases](../../releases) этого репозитория (файл `app-debug.apk`).
 
 Также APK автоматически собирается в GitHub Actions при каждом пуше в `main` — смотри вкладку Actions → артефакт `app-debug`.
+
+> 📥 [Скачать готовый APK (v1.0)](../../releases/download/v1.0/app-debug.apk)
