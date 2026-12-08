@@ -14,3 +14,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "LinguaLand"
 include ':app'
+include ':kids'
+include ':snake'
