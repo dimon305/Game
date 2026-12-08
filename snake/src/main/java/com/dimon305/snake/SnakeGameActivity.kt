@@ -102,10 +102,10 @@ class SnakeGameActivity : Activity() {
             }
             dpad.addView(row)
         }
-        controlRow(" ", null, "↑", { board.changeDirection(SnakeBoard.Direction.UP) }, " ", null)
-        controlRow("←", { board.changeDirection(SnakeBoard.Direction.LEFT) },
-            "↓", { board.changeDirection(SnakeBoard.Direction.DOWN) },
-            "→", { board.changeDirection(SnakeBoard.Direction.RIGHT) })
+        controlRow(" " to null, "↑" to { board.changeDirection(SnakeBoard.Direction.UP) }, " " to null)
+        controlRow("←" to { board.changeDirection(SnakeBoard.Direction.LEFT) },
+            "↓" to { board.changeDirection(SnakeBoard.Direction.DOWN) },
+            "→" to { board.changeDirection(SnakeBoard.Direction.RIGHT) })
         root.addView(dpad)
 
         val actions = LinearLayout(this).apply {
