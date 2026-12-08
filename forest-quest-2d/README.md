@@ -1,10 +1,21 @@
-# Forest Quest 2D
+# Тихая долина — Pixel RPG (Android)
 
-A small landscape mobile 2D forest adventure. Collect 12 ancient crystals, avoid shadow creatures and survive.
+A landscape pixel-art farming and exploration RPG prototype for Android.
 
-## Build Android APK
-The GitHub Actions workflow `Forest Quest Android APK` builds a debug APK on every push affecting `forest-quest-2d/`.
+## Current gameplay
+- Explore a scrolling 72 × 54 tile valley with a village, river, farm, forest and a locked mine entrance.
+- Meet villagers and complete the guided first farming quest.
+- Hoe soil, plant seeds, water crops and harvest turnips after a few in-game days.
+- Carry resources in an inventory, switch tools, manage energy and health.
+- Progress is saved locally on the device.
+- Touch D-pad controls, action button, inventory and tool switching. Keyboard controls are supported too.
 
-Open **Actions → Forest Quest Android APK → latest successful run → Artifacts → forest-quest-debug-apk** to download the APK.
+The game uses a low-resolution canvas renderer with nearest-neighbour scaling for a crisp pixel look. The current graphics are drawn from original pixel primitives in the game renderer; they are not a 60 MB imported texture pack.
 
-Project files are isolated in `forest-quest-2d/` and do not replace the existing applications in this repository.
+## Build APK
+GitHub Actions workflow: **Forest Quest Android APK**.
+
+Open **Actions → Forest Quest Android APK → latest successful run → Artifacts → forest-quest-debug-apk** and download the ZIP. Extract it and install the APK on Android.
+
+## About APK size
+The project is being expanded for real gameplay and assets. It is not padded with empty files just to hit a size target: a larger APK should come from real sprite sheets, music, sound effects, maps, dialogue and additional content.
