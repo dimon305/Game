@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.dimon305.forestquest'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.dimon305.forestquest'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+}
