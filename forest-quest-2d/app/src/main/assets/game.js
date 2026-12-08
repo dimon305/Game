@@ -8,6 +8,8 @@ function buildWorld(){world=Array(MAP_W*MAP_H).fill(0);decor=[];houses=[];npcs=[
 for(let y=0;y<MAP_H;y++)for(let x=0;x<MAP_W;x++){let v=0;if(x<2||y<2||x>MAP_W-3||y>MAP_H-3)v=1;if((x*13+y*7)%41===0&&v===0)v=2;tile(x,y,v)}
 // river winding through eastern woods
 for(let y=2;y<MAP_H-2;y++){let x=48+Math.floor(Math.sin(y*.19)*3);for(let dx=-1;dx<=1;dx++)tile(x+dx,y,3)}
+// bridge to the old mine
+for(let x=47;x<53;x++)tile(x,17,2);for(let x=52;x<61;x++)tile(x,17,2);for(let y=14;y<18;y++)tile(60,y,2);tile(60,14,5);
 // village paths
 for(let x=8;x<49;x++)for(let dy=0;dy<2;dy++)tile(x,17+dy,2);
 for(let y=17;y<39;y++)for(let dx=0;dx<2;dx++)tile(26+dx,y,2);
