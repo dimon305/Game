@@ -1,9 +1,6 @@
 name: Forest Quest Android APK
 on:
   push:
-    paths:
-      - 'forest-quest-2d/**'
-      - '.github/workflows/forest-quest-apk.yml'
   workflow_dispatch:
 permissions:
   contents: read
