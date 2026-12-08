@@ -1,4 +1,4 @@
-name: Forest Quest Android APK
+name: Forest Quest Android APK v2
 on:
   push:
   workflow_dispatch:
