@@ -21,6 +21,8 @@ var tilled: Dictionary = {}
 var watered: Dictionary = {}
 var crops: Dictionary = {}
 var message_time := 5.0
+var time_accumulator := 0.0
+@onready var camera: Camera2D = $Camera2D
 var quest_stage := 0
 var move_vector := Vector2.ZERO
 var ui: CanvasLayer
@@ -33,6 +35,8 @@ const TOOL_NAMES := ["Рука", "Мотыга", "Лейка", "Топор", "К
 
 func _ready() -> void:
 	load_game()
+	camera.make_current()
+	camera.position = player
 	make_ui()
 	queue_redraw()
 
@@ -45,8 +49,12 @@ func _process(delta: float) -> void:
 		var candidate := player + step
 		if not blocked(candidate):
 			player = candidate
-		minutes = mini(1140, minutes + int(delta * 12.0))
+		time_accumulator += delta * 12.0
+		while time_accumulator >= 1.0:
+			minutes = mini(1140, minutes + 1)
+			time_accumulator -= 1.0
 		queue_redraw()
+	camera.position = player
 	if message_time > 0.0:
 		message_time -= delta
 		if message_time <= 0.0:
