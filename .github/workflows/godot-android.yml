@@ -46,10 +46,19 @@ jobs:
         run: |
           godot_bin="$PWD/godot-bin/Godot_v4.4.1-stable_linux.x86_64"
           "$godot_bin" --headless --editor --path forest-quest-godot --import
+      - name: Configure Godot Android SDK paths
+        run: |
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOF
+
       - name: Export Android APK
         run: |
           mkdir -p forest-quest-godot/build
-          godot-bin/Godot_v4.4.1-stable_linux.x86_64 --headless --path forest-quest-godot --export-debug "Android" forest-quest-godot/build/ForestQuest.apk
+          godot-bin/Godot_v4.4.1-stable_linux.x86_64 --headless --verbose --path forest-quest-godot --export-debug "Android" forest-quest-godot/build/ForestQuest.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
